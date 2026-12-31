@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda Calórica</title>
+<meta name="description" content="Anote o que comeu na semana e veja as calorias, com dados da tabela brasileira TACO.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32'/><path d='M8 10h16M8 16h16M8 22h9' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <h1>Agenda Calórica</h1>
+  <p class="semana"><button id="anterior" type="button" aria-label="Semana anterior">←</button><span id="periodo"></span><button id="proxima" type="button" aria-label="Próxima semana">→</button></p>
+</header>
+<nav id="dias" class="dias" aria-label="Dias da semana"></nav>
+<main>
+  <section class="resumo" aria-live="polite">
+    <h2 id="titulo-dia"></h2>
+    <p class="total"><strong id="total">0</strong> kcal</p>
+    <dl id="nutrientes"></dl>
+  </section>
+  <section class="registro">
+    <form id="formulario" autocomplete="off">
+      <div class="busca">
+        <label for="alimento">Alimento</label>
+        <input id="alimento" type="text" role="combobox" aria-expanded="false" aria-controls="sugestoes" aria-autocomplete="list" placeholder="Arroz, feijão, banana…">
+        <ul id="sugestoes" role="listbox" aria-label="Alimentos encontrados" hidden></ul>
+      </div>
+      <div class="peso"><label for="gramas">Gramas</label><input id="gramas" type="number" inputmode="decimal" min="1" max="5000" value="100" required></div>
+      <button type="submit">Adicionar</button>
+      <p id="aviso" role="status"></p>
+    </form>
+    <ul id="lista" class="lista"></ul>
+    <p id="vazio" class="vazio">Nada anotado neste dia. Busque um alimento acima para começar.</p>
+  </section>
+</main>
+<footer>Valores por 100 g da <a href="https://nepa.unicamp.br/">TACO, NEPA/Unicamp</a>. São médias e não substituem orientação de nutricionista. Suas anotações ficam só neste navegador.</footer>
+<script src="dados/alimentos.js"></script>
+<script src="calculo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
